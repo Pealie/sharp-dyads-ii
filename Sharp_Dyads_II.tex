@@ -1,0 +1,437 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=24mm,headheight=16pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,lmodern,xcolor}
+\usepackage[T1]{fontenc}
+\definecolor{ink}{HTML}{122F46}
+\definecolor{teal}{HTML}{00695F}
+\definecolor{slate}{HTML}{415A68}
+\makeatletter
+\def\ps@review{\def\@oddhead{\color{slate}\sffamily\small SHARP DYADS II\hfill NEIL THOMSON}\def\@evenhead{\@oddhead}
+\def\@oddfoot{\sffamily\small\color{slate}Draft for specialist review\hfill 20 December 2026\hfill \thepage}\def\@evenfoot{\@oddfoot}}
+\makeatother
+\pagestyle{review}
+\newcommand{\sect}[1]{\par\vspace{9pt}{\color{ink}\Large\bfseries #1\par}\vspace{3pt}\nopagebreak}
+\newcommand{\subh}[1]{\par\vspace{5pt}{\color{teal}\large\bfseries #1\par}\nopagebreak}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\tr}{\operatorname{tr}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\linespread{1.06}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\color{teal} PRIME-PAIR RESEARCH PROGRAMME}\par\vspace{8pt}
+{\color{ink}\fontsize{17.5}{22}\selectfont\bfseries Prime-product weights and simple zeros of the\\ Riemann zeta-function on sharp dyadic intervals\par}
+\vspace{6pt}
+{\large Neil Thomson}\par
+\end{center}
+\begin{quotation}\small
+\textbf{Abstract.} We study the proportion of simple zeros under the Riemann hypothesis. We retain Liu's multiplicity tests, enlarge the derivative projection from 24 to 92 detectors and vary four short Dirichlet polynomials. A single Cauchy--Schwarz estimate across the disjoint multiplicity classes reduces the residual loss even when all weights are fixed. For the original prime weights, Lean verifies $71.51239163226\%$ under RH alone. With products of up to six primes per short sum, the resulting rational certificate gives a proposed lower bound of $71.51430361276\%$. We give the transfer from the weighted moment estimates to sharp dyads and separate the finite computations from the analytic premises. The Lean implication for the revised weights still assumes two families of endpoint integral identities, specified in Section 8.
+\end{quotation}
+\sect{1. Statement and scope}
+Let $N=N(T,2T)$ count the nontrivial zeros $\rho=\beta+i\gamma$ of $\zeta$ on $T<\gamma\le2T$, with multiplicity. Write $N_d$ for the number of distinct zeros and $N_s$ for the number of simple zeros. We assume RH throughout.
+
+\textbf{Proposed bound.} \emph{Assuming the weighted estimates in Section 2 and the endpoint identities in Section 5, with the certificate of Section 7,}
+\[
+ \liminf_{T\to\infty}\frac{N_s(T,2T)}{N(T,2T)}
+ \ \ge\ 2(P+A-E)-1\ >\ \frac{7151430361276}{10^{13}} .
+\]
+\emph{The same inequality holds for the cumulative interval $0<\gamma\le T$.}
+Here $P$ is a projection on detectors which vanish at multiple zeros, $A$ a signed sum of total moments, and $E$ an upper bound on the residual loss. Section 6 proves the implication. Section 7 gives the certificate and the scope of the checks.
+
+The starting point is Liu's 24-detector construction \cite{liu}, building on Knausg\aa rd \cite{knaus} and the moment methods of \cite{bhb,xu}. It gives $71.51235016943\%$ after downward rounding. Changing the residual estimate alone gives $71.51235688052\%$. With the same prime weights, 25, 65 and 92 detectors give $71.51235971204\%$, $71.51238578847\%$ and $71.51239163226\%$, respectively. Lean verifies these four improvements under RH with compiler-assisted arithmetic (\code{direct24}). Most of the improvement comes from changing the prime weights. With the new weights, even the original 24 detectors give $71.51426954953\%$ under the same inputs.
+
+The lower bound concerns a fixed rational choice of coefficients. The proof needs no assertion of optimality and gives no effective height threshold. This paper develops a different construction from the prime sum and its square in \cite{thomson}.
+
+A separate computational supplement bounds the best score attainable when the four varied sums are restricted to the prescribed three-prime dictionary. The upper bound is strictly below the proposed witness. Thus within the specified family the longer products yield an improvement that cannot be recovered by adjusting the shorter weights alone.
+\newpage
+\sect{2. Analytic inputs and detector normalisation}
+Let $w$ be an admissible weight in Liu's \code{BHB.Weight}, with nonnegative real height function $h$, $h\ge1$ on $[1,2]$, and $\kappa_w=\int h$. Put $\mathcal D(T)=T\log T/(2\pi)$ and define
+\[
+ \mathcal E_T f=\frac{1}{\kappa_w\mathcal D(T)}
+   \sum_{\rho\ {\rm distinct}}m(\rho)\,h(\gamma/T)f(\rho).
+\]
+The sum is over all distinct nontrivial zeros, including negative ordinates. The constant $\kappa_w$ is the mass \code{kap1} in the source. We use this same measure throughout. We use the following inputs of \cite{liu}, in particular \code{inputsM\_of\_RH} in expanded section 24, lines 8344--8374. The numbering of expanded sections starts at zero. The accompanying archive contains the source at revision \code{ee13965} and a reconstruction script.
+
+\textbf{Weighted limits.} For fixed $0<\theta<1/2$ and $0<\psi<1$, $\mathcal E_T1\to 1$. For the regular polynomials of length at most one defined below, the real parts of the pure, detector and mixed pairings have the limits specified by \code{poly\_mean}, \code{marked\_gram\_limit\_spec} and \code{poly\_mixed\_spec}. Their limiting entries extend continuously to $(\theta,\psi)=(1/2,1)$. We denote the three endpoint matrices on the final coordinates by $O,D,L$, respectively. Thus $L$ has detector rows and polynomial columns.
+
+\textbf{Local positivity.} For a positive semidefinite multiplier and admissible rows, \code{loc\_smooth\_mixed} gives a nonnegative lower limit for the mean of the physical local form restricted to any of the three classes used below. The threshold $\mu$ may be the smallest multiplicity of that class. The amplitude length condition applies to each recombined row. We also use majorants with $1\le\kappa_w\le1+\varepsilon$ for every $\varepsilon>0$, and $N/\mathcal D(T)\to1$.
+
+\subh{The 92 detectors}
+Put $t=1/2$, $v_n=\log n/(\theta\log T)$. For $1\le j\le14$ use an ordinary detector, indexed by $c=0$. Add every pair $j\ge1$, $c\ge2$, $j+c\le14$. The 78 marked rows and the 14 ordinary rows have the form
+\[
+ d_{jc}(\rho)=\frac{\zeta'(\rho)}{\log T}
+ \sum_{n\le T^\theta}\frac{\mu(n)(1-v_n)^j}{n^\rho} W_{jc}(n),\quad
+ W_{j0}(n)=1,\enspace W_{jc}(n)=- (\theta/t)^{j+c}\sum_{p\mid n}v_p^c\ (c>0).
+\]
+Here $\mu(n)$ is the M\"obius function. The factor $(\theta/t)^{j+c}$ corresponds to a fixed scaling $t^{-j-c}$ of Liu's raw marked row. The same scaling enters $D$ and $L$. Multiplying both matrices consistently leaves $L^{\mathsf T}D^{-1}L$ invariant under a change of detector basis. At the endpoint $c=1$ gives a difference of ordinary tapers by squarefreeness.
+
+For comparison with the original formal definitions, \code{DetectorTrace} reverses this scaling. Write $a_i=0$ for an ordinary row and $a_i=j+c$ for a marked row. It multiplies the normalised numerator by $2^{14-a_i}$ and includes $2^{14}$ in the denominator per detector index. Thus the Lean tables represent $D_{ik}/2^{a_i+a_k}$ and $L_{ib}/2^{a_i}$. In both conventions the same 77-column trace is obtained.
+
+All degrees are fixed. The admissible marked tap uses $q(x)=x^j/(6(j+1))$ and $k(x)=x^{c-1}$ on $[0,1]$. Then $q(0)=0$, $q''$ is bounded and $6(\|q\|_\infty+\|q'\|_\infty)\|k\|_\infty=1$. The Gram calculation for these rows is detailed in Section 5.
+\newpage
+\sect{3. The physical polynomials}
+
+Fix \(0<\psi<1\), \(0<\theta<1/2\). Let \(t=1/2\) denote the short length in the coordinates \(u_n=\log n/(\psi\log T)\), \(x_n=u_n/t\). A length $a$ means support up to $T^{a\psi}$.
+
+For a tuple \(e=(e_1,\ldots,e_d)\) of nonnegative integers, \(d\ge1\), take a \code{Letter.A} of length \(t\) with kernel
+
+\[
+ K_e(u)={\bf1}_{u_i\ge0,\;\sum u_i\le t}
+ \sum_{\pi\in S_d}\prod_i (u_{\pi(i)}/t)^{e_i}.
+\]
+
+Sorting a labelled tuple and summing over all its orders converts Liu's increasing-prime convention into
+\[
+ F_e(s)=\sum_{\substack{p_1,\ldots,p_d\ {\rm distinct}\\\sum_i u_{p_i}\le t}}
+              \prod_{i=1}^d u_{p_i} x_{p_i}^{e_i} p_i^{-s}.
+\] The \(\psi^{-d}\) in \code{Letter.eval} is required. No factorial is divided out, even for repeated exponents. The symmetric polynomial is bounded on its simplex and its zero extension is continuous off finitely many hyperplanes. This gives \code{Letter.Regular}. The extra one-slot polynomial $H$ of degree eleven is regular by linearity.
+
+The 29 tuples used here are all nondecreasing tuples of length $1\le d\le6$ with $\sum e_i\le 6-d$. For $H$, use the weight
+\[
+ H(x)=2\int_0^{1-x}g((x+v)/2)g(v/2)\,dv,\qquad 0\le x\le1,
+\]
+where $g$ has the five nonconstant coefficients given by the array $g$ in \code{grow2test\_aug.json} divided by $10^{25}$, with constant chosen so $2\int_0^{1/2}g(v)\,dv=1$. We write $H$ also for the resulting one-prime sum.
+
+For the first four raw letters retain Liu's \code{Letter.J} sums with the von Mangoldt function. On the interval \(0<u\le t\) their kernels in \(x=u/t\) are
+
+\[
+ 1,\qquad x/2,\qquad 1+x/3-x^2/3,\qquad x^3/8.
+\]
+
+The next four are $F_{00}/2$, $F_{000}/6$, $F_{01}/4$ and $F_{001}/12$ in source order, by permutation counting. For the first four, only the limiting integrals identify the one-slot weights with the corresponding prime-only versions. The pointwise window identities retain prime powers.
+
+Keep the 28 original raw letters. Let $z_0,\ldots,z_7$ be the original affine transformations of the first eight, including their constants. The other raw letters are 19 hat sums and one long sum. Let $W$ be the list left after deleting the eight tuples used above from the 29, ordered first by length and then lexicographically. Adjoin the 21 entries of $W$ and the one-slot letter $H$. For $4\le i\le7$ put
+\[
+ z'_i=z_i+10^{-10}\Delta_{i-4}(1,z_0,\ldots,z_7,W,H)^{\mathsf T}.
+\] The four integer rows $\Delta_{i-4}$ in \code{fullchoice.json} act simultaneously on the original basis. All changed factors still have length at most \(1/2\). Call a monomial in the transformed factors a key. The 181 selected keys form the coordinate vector $K$ and are indexed from zero. Of the first 180 keys, only indices 15 through 44 change. They use only short factors. Two short factors, even if repeated, have length at most one, hence support up to $T^\psi<T$. They may have twelve labelled positions.
+
+
+
+\newpage
+\sect{4. The long coordinate and the physical window}
+
+Let $g_0$ be Liu's \code{xuPoly} on $[-1/2,1/2]$, zero elsewhere. Its integral is one. Set $k_q(u)=\int g_0(z)g_0(z-u)\,dz$ and $a_Q=1-k_q(0)/2=690927873180047/1392300000000000$. Write $q=a_Q+J_q$, where $J_q$ is the sum below with $k_q$ in place of $\tau_r$. Use the unchanged coefficients $\sigma\ne0$ and $c_a$ in \code{constants.json}. As $c_{180}=0$ and the preceding keys omit the last factor, replace that factor by
+\[
+ \widetilde q'=\sigma^{-1}\left(q-\sum_{a<180}c_aK'_a\right).
+\]
+This has length at most one and gives $\sigma\widetilde q'+\sum c_aK'_a-1=q-1$ identically. The step windows are $[-1/2,-1/2+p/20]$, in the order $p=20,1,\ldots,19$. All step pairings use only the unchanged labels $0,1,8,\ldots,26$. The scalar window pairs only with itself. Hence every required window identity persists. For an amplitude $x=p\overline r$ the length constraint applies to $pr$ since $|x|=|pr|$. The maximum formal length in the two large local blocks is $19/20$. Local scalar amplitudes are constant.
+
+For \(\tau_r(u)=\max(0,1-|20u-r|)\), \(u>0\), put
+
+\[
+ J_r=\sum_{2\le n\le T^\psi}\frac{\Lambda(n)}{\psi\log T}
+            \tau_r(u_n)n^{-s}.
+\]
+For the twenty physical cells of width \(1/20\), the local matrix at multiplicity threshold $\mu$, scaled by 400, has entry
+\[
+ \frac{20}{\psi}{\bf1}_{i=j}-\mu-
+ 20{\bf1}_{i\ge j}J_{i-j}-
+ 20{\bf1}_{j\ge i}\overline{J_{j-i}} .
+\]
+Indeed the positive-lag overlap of two cells is \(\tau_{i-j}(u)/20\) when \(i\ge j\), zero otherwise. The factor $\psi^{-1}$ in Liu's $\phi_W$ is included once in $J_r$.
+
+The formal \code{locEntry} uses \(Q_{\rm win}=J_{\rm win}-G/2\), with \(G\) the \emph{undilated} window Gram. The associated polynomial cell matrix has diagonal term \(20{\bf1}_{i=j}\). Its difference from the preceding physical matrix is accounted for by
+\[
+ \operatorname{locForm}=\operatorname{locFormQ}
+      +(\psi^{-1}-1)\langle H_c,G\otimes xx^*\rangle_{\mathbb R}.
+\]
+Here \(H_c\) is the positive local multiplier, with zero padding for inadmissible combinations of window and amplitude. The pairing is the real entrywise contraction. The final term in absolute value is bounded by \((\psi^{-1}-1)\|G\|_F\operatorname{tr}(H_c)\sum_i|x_i|^2\). Its normalised mean tends to zero in the iterated limit since each squared norm has an interior mean continuous at \(\psi=1\). This is a bound after averaging. Positivity of the truncated polynomial local matrix at each zero is unnecessary.
+
+The proof works directly with the substituted source blocks. In the cell representation one retains the other 600 rows and all cross terms. The weight \(J_9=10Y_{\rm raw}-20X_{\rm raw}-\sum_{r=0}^8(10-r)J_r\) is the exact hat identity from linear interpolation on the positive knots and intervals, with \(Y_{\rm raw},X_{\rm raw}\) the original first two raw sums, respectively.
+
+
+
+\newpage
+\sect{5. Identification of the new endpoint moments}
+
+For a product of two labelled short sums write \(n\) for the total number of positions and let each short factor retain its separate simplex cut. Liu's kernel multiplication sums over all subsets sent to the first factor. In combination with the two permutation sums, this gives the sum over all \(n!\) label assignments. Cross-factor prime coincidences at finite height are already covered by the source's word theorem. No independence of prime sums is assumed.
+
+\subh{Pure pairings}
+
+In \code{pairTerm} the equal-degree integral has density \(\prod u_i\) and divisor \(n!\). Fixing one label assignment by symmetry cancels that divisor, leaving all bijections to the other side. For degrees \(n=m+1\) the unmatched position on the longer side has a minus sign. The divisor is \(m!\), cancelled by the permutations on the shorter side. Sum over every choice of the unmatched position and all matches of the rest. Larger gaps give zero. At \(u=tx\), a match of exponents \(e,f\) has measure \(t^2 x^{1+e+f}\,dx\), and a lone position has measure \(t^2 x^{1+e}\,dx\). Thus the common factor is \(t^{2\max(n,m)}\).
+
+For two simplex factors on each side, group matches by the four possible pairs of factors. Integrating within groups converts each shape \(a=\sum(2+e+f)\) to \(x^{a-1}dx/(a-1)!\), extracting the individual \((1+e+f)!\). A zero shape is a unit mass at zero. With group totals \(x,y,z,w\) in row order, the cuts say \(\max(x,w)+\max(y,z)\le1\). With shapes \(a,b,c,d\) and no unmatched position, the normalised integral is
+\[
+ \frac{\binom{a+d}{d}\binom{b+c}{c}}{(a+b+c+d)!}.
+\]
+This follows by differentiating the cumulative measures \(p^{a+d}/(a!d!)\) and \(q^{b+c}/(b!c!)\) of the two maxima, retaining atoms at zero, then integrating over \(p+q\le1\). An unmatched slot of shape \(k=2+e\) on the first row adds \((k-1)!(1-x-y)^k/k!\). Expanding that power shifts \(a,b\) by integers \(i,j\), multiplying by their rising factorials. This is the formula implemented by the routine \code{cell} in \code{moments.py}.
+
+If an old word contains a hat or the physical long letter, every letter in that word has one slot. The long letter occurs alone. In a match, replace the monomial for a one-slot interval letter by its exact weight evaluated at \(tx\). If such a slot is unmatched, integrate over its entire support, which can extend to \(x=2\). If a simplex slot is unmatched, the upper limit is one minus the sum already used in its own factor. This gives the rectangle and triangle integrals in \code{cellindependent.py}. The long weight is the autocorrelation of Liu's \code{xuPoly}. It is distinct from the added short polynomial \(H\).
+
+\subh{Norm bounds for the split products}
+The 14,750 terms without a supplied total in Section 6 use a separate table of admissible splits. Once the factors are redistributed, each side is a constant, one of the 181 coordinates, or one of 355 special products. Of the latter, 319 are unchanged and require only one-slot kernels. With such kernels $f_i,g_j$ and equal numbers of slots, the matching rule gives the permanent of
+\[
+ M_{ij}=\int_0^\infty u f_i(u)g_j(u)\,du.
+\]
+At a gap of one, append a slot with constant kernel one to the shorter list and negate the permanent. This prescription includes the hat and cutoff endpoints, which are null sets in these integrals. The remaining 36 products admit the fourth-moment bound of Section 6.
+
+\newpage
+\subh{Detector Gram matrix}
+Let $P(X)=X^j$, $Q(Y)=Y^\ell$ and $I Q(Y)=Y^{\ell+1}/(\ell+1)$. Write $g_r(j,c,\ell,d)$ for the homogeneous coefficients in \code{Q\_bhb\_real\_eq\_BHB\_hom} of \cite{liu}, section 24. Then
+\[
+ D_{jc,\ell d}=\sum_{r=0}^4 t^{r-1}g_r(j,c,\ell,d).
+\]
+This form applies at arbitrary fixed degrees. The short alternative formula in the source is proved on a particular basis. For the enlargement we evaluate the homogeneous coefficients directly and compare the alternative expansion after collecting the integrals.
+
+For clarity, set $H(n,p)=(n-1)!p!/(n+p)!$ for $n>0$ and $H(0,p)=1$. A typical signed integral acts on $X^pY^qw^ar^b$ for mark variables $w,r$. It vanishes if $c=0<a$ or $d=0<b$. Otherwise, writing $A_0=H(c+a,p)$, $B_0=H(d+b,q)$, its value $I$ satisfies
+\[
+\begin{aligned}
+ (1+p+q+c+d+a+b)I
+ ={}&A_0B_0-[c>0,\ a=0]B_0H(c,p+q+d+b)\\
+ &-[d>0,\ b=0]A_0H(d,p+q+c+a)\\
+ &+[cd>0,\ a=b=0]\big\{H(c+d,p+q)\\
+ &\hspace{46mm}+H(c,p+q)H(d,p+q+c)\big\}.
+\end{aligned}
+\]
+Indeed an independent mark integrated up to height $z$ contributes $z^{n+p}H(n,p)$. A missing mark is a unit mass at zero. Sharing a prime on one side reduces the height on both sides and gives one subtraction. A common prime on both sides yields the single beta term in braces, while two different shared primes give the indicated product by successive integration over a simplex. Integration in $z$ supplies the denominator.
+
+The six polynomial factors to integrate are $P'Q'$, $PQ'$, $P'Q$, $PQ$, $P'IQ$ and $PIQ$. The supplementary note \code{Gram\_review.md} gives the full coefficient combinations for the continuous and pole contributions. This reduces each entry to rational arithmetic and permits a separate test of all $5\cdot92^2=42{,}320$ coefficients. The check of positive leading minors is made on $D$ itself.
+\subh{A formula for all five coefficients}
+To make the alternative evaluation explicit, let $u_{ijk}$ denote the signed integral of the coefficient of $x^iy^jz^k$ in
+\[
+ (P'+xP)\big(Q'+(y+z)Q+yz I Q\big)e^{-wx}(e^{-ry}+e^{-rz}-1).
+\]
+The subscripts here are local to coefficient extraction. Write $v_{ijk}$ for the result with the two detectors interchanged and $s_{ijk}=u_{ijk}+v_{ijk}$. If $\operatorname{Sym}$ averages the two orientations, the five coefficients in ascending order are $g_i=\operatorname{Sym} f_i$, with
+\[
+\begin{aligned}
+ f_0&=u_{000}/12, & f_1&=(u_{001}+u_{100})/3,\\
+ f_2&=s_{011}/2+u_{101}, & f_3&=s_{012}+s_{111}-u_{003}-u_{300},\\
+ f_4&=s_{022}+s_{112}+s_{211}-s_{013}-u_{103}-2u_{202}-u_{301}.
+\end{aligned}
+\]
+To check the conversion, expand the polynomial factors with shifts $h,l,m\in\{0,1\}$. For exponents $a=i-h$, $b=j-l$, $c'=k-m$, the exponential coefficient vanishes unless all are nonnegative and $bc'=0$. Otherwise its scalar is $(-1)^{a+b+c'}/(a!(b+c')!)$ multiplying $w^ar^{b+c'}$. These are exactly the six signed integrals above with the appropriate derivative or primitive. The collected expressions and their comparison with the pole terms are recorded in the supplementary calculation.
+\newpage
+\subh{Mixed detector pairings}
+
+For the new short words the detector integrands are symmetric in all positions. Thus the mixed divisor \(n!\) cancels the entire assignment sum. At the endpoint the remaining measure is \(t^n\prod_i x_i^{e_i}\,dx_i\) on the separate simplices. For each selected subset \(S\) of the labelled slots, let
+\[
+ R=(1-\textstyle\sum_{i\in S}x_i)_+,\qquad
+ U=t\textstyle\sum_{i\notin S}x_i,\qquad V=t^2\textstyle\sum_{i\notin S}x_i^2.
+\]
+The ordinary contribution before its sign \((-1)^{|S|}\) is
+\[
+ X=R^j(1/2-U+U^2/2-V)+(1-U)tR^{j+1}/(j+1).
+\]
+For a marked detector multiply the source detector by the fixed positive number \(t^{-j-c}\), in both Gram and mixed matrices. With \(b=j!c!/(j+c+1)!\) the corresponding contribution before the same sign is
+\[
+ -\Big(\sum_{i\in S}x_i^c\Big)X+
+ (U-1)t b R^{j+c+1}
+ + t^2 b\,\frac{c-1}{2(j+c+2)}R^{j+c+2}.
+\]
+Indeed, after this rescaling, \code{f1G} is \(tbR^{j+c+1}\). The coefficient of \(t^2 b R^{j+c+2}\) in \({\rm f2G}/2-{\rm If1G}\) is \(((c+1)/2-1)/(j+c+2)\). Omitting the free-prime terms or raising unselected powers in the first term changes the answer.
+
+In each factor a selected or free slot of exponent \(e\) has shape \(e+1\), with extracted \(e!\). A selected mark raises its shape by \(c\) and multiplies by \((e+c)!/e!\). With total free shape \(b_0\) in one factor, insertion of a free sum raises that shape by one with multiplier \(b_0\). Insertion of the squared sum minus twice the sum of squares raises it by two with multiplier \(b_0(b_0+1)-2\sum_{\rm free}(e+1)(e+2)\). The cross multiplier is twice the product of the two free shapes. Integrating free slots then gives \((1-x)^{b_0}/b_0!\) with the shifted shape, where \(x\) is the selected total in that factor. The two selected totals lie on the triangle \(x+y\le1\). This recovers \code{mixed\_terms}, \code{triangle} and \code{marked\_mixed}, including empty selections and repeated labels. Neither the induction on products nor the integration uses a cutoff of three prime slots.
+
+
+
+\subh{Assembly of the coordinate matrices}
+Starting with the 191 raw products, the 22 added amplitudes contribute $22$ single terms, $8\cdot22$ products with the short factors and $22\cdot23/2$ unordered products among themselves. This gives $642$ raw words. Denote the rational matrix of their expansion into the 181 keys by $C$ of size $181\times642$, so $K=C\mathcal W$ for the column $\mathcal W$ of words. Both the centring constant and the change in the last coordinate enter $C$. If $O_0,L_0$ are the raw tables, then
+\[
+ O=CO_0C^{\mathsf T},\qquad L=L_0C^{\mathsf T}.
+\]
+For the unchanged interval letters one uses the same subset formula with their piecewise polynomial weights on the actual support. In particular the long kernel retains its full interval. The finite test compares a direct expansion of $C$ with the composition through the enlarged list of $181+451=632$ coordinates. Every new ordered pure entry and every mixed entry is checked by two rational computations. The assignment of these integrals to the smoothed limits uses the stated analytic inputs.
+\newpage
+\sect{6. The residual estimate and passage to height}
+
+Let \(m=m(\rho)\) be the multiplicity at a distinct zero and \(c=c(\rho)\) its zero-based class \(0,1,2\) for \(m=1,2,\ge3\). Set \(a_c=1,1/2,0\), respectively. Write \(K\) for the column of 181 substituted keys including the constant. For an unordered pair \(r=(U,V)\) of formal products let \(f_r=\Re(U\overline V)\). Let \(S_c^Q\) denote all the ordinary positive squares and polynomial local forms in class \(c\), excluding the simple-class block on \(K\). The pointwise expansion is
+\[
+ a_c={\bf1}_{c=0}\|Y^{\mathsf T}K\|^2+S_c^Q+\sum_r v_{cr}f_r .
+ \tag{1}
+\]
+It holds before taking any average. With the zero-based indexing of \code{transfer.py}, the class assignments of the thirteen distinct blocks are
+\[
+\begin{array}{c|l}
+m&\text{block indices}\\ \hline
+1&0,2,3,7,9\\
+2&1,4,8,10,11\\
+\ge3&1,5,6,8,10,12
+\end{array}
+\]
+Block 0 is the displayed simple-class square. The $181\times77$ matrix $Y$ is given by the original rows \code{Y1M} divided by $2^{33}$. To construct $v$ subtract all the indicated block expansions from the class constant and collect each unordered pair. In every symmetric quadratic form the off-diagonal terms occur twice. In addition to the numbered blocks, $S_c^Q$ includes the scalar correction. The multiplier \(\lambda_c/2\) on the scalar window gives \(\lambda_c(1-c)/2-\lambda_c\Re q\). Its subtraction explains both the sign of the scalar shift and the addition of \(\lambda_c\) times the long-coordinate combination to the residual coefficients. Collect orientations before taking absolute values.
+
+For a pair with a known total set \(s_r=(\max_c v_{cr}+\min_c v_{cr})/2\). Set \(s_r=0\) for the other pairs. Define \(b_r=\max_c|v_{cr}-s_r|\). The split tables give holomorphic products \(A_r,C_r\) using all factors of \(U,V\) exactly once between them. Thus at every zero
+\[
+ v_{c(\rho)r} f_r\ \ge\ s_r f_r-b_r|A_r||C_r|.
+ \tag{2}
+\]
+Only one class occurs. This argument yields the shared charge directly, with no subsequential limits of class moments. For a single pair the midpoint is optimal given a known signed total \(O_r\) and the absolute bound \(B_r\ge|O_r|\), since on either side of the midpoint \(sO_r-B_r\max_c|v_{cr}-s|\) is affine with slopes \(O_r+B_r\) and \(O_r-B_r\), respectively.
+
+\subh{The smoothed estimate}
+Use the normalisation of Section 2. The weighted mean of each known \(f_r\) converges to the pure pairing \(O_r(\psi)\). For every split,
+\[
+ \mathcal E_T |A_r||C_r|
+ \ \le\sqrt{\mathcal E_T|A_r|^2\,\mathcal E_T|C_r|^2}.
+\]
+Each side has length at most one. Its mean square converges by \code{poly\_mean}, continuously up to \(\psi=1\). For a special side \(A=A_1A_2\), each piece of length at most one half, one can instead use
+\[
+ (\mathcal E_T|A|^2)^{1/2}\le
+ \big(\mathcal E_T|A_1^2|^2\,\mathcal E_T|A_2^2|^2\big)^{1/4}.
+\]
+The fourth moments here are pure pairings of length-one-or-shorter polynomials. Consequently the iterated upper bound for the product of the two norms is at most \(B_r\) after upward rational rounding. This argument also provides absolute summability of the split terms for large \(T\). No endpoint rounded bound is assumed valid with the same constant throughout the interior.
+
+\newpage
+\subh{Projection and limiting order}
+Let \(d\) be the detector column, with the fixed endpoint row scalings also used at interior \(\theta\). Every entry vanishes at a multiple zero. Freeze the real matrix \(B=D^{-1}LY\) at the \emph{endpoint}. Completing squares gives, at all zeros,
+\[
+ {\bf1}_{c=0}\|Y^{\mathsf T}K\|^2
+ \ \ge\ 2\Re\langle B^{\mathsf T}d,Y^{\mathsf T}K\rangle
+          -\|B^{\mathsf T}d\|^2 .
+\]
+For fixed interior parameters the right side has a weighted mean limit by \code{InputsM} and \code{poly\_mixed\_spec}. On taking the parameters to the endpoint this becomes
+\[
+ 2\operatorname{tr}(B^{\mathsf T}LY)-
+ \operatorname{tr}(B^{\mathsf T}DB)
+ =\operatorname{tr}((LY)^{\mathsf T}D^{-1}LY)=P .
+\]
+Freezing \(B\) avoids any need to invert a matrix at moving parameters. The existence of the endpoint inverse follows from the finite leading minor check.
+
+Ordinary squares in (1) are nonnegative. For each local block use \code{loc\_smooth\_mixed} with \(\mu=c+1\) and \(\chi(m)={\bf1}_{c(m)=c}\) on positive multiplicities, extended by zero at zero. The true local form has nonnegative lower limit under this weighted average. Section 4 bounds the difference from \(S_c^Q\) after class selection by a quantity tending to zero as \(\psi\uparrow1\). In particular this is an application to recombined local rows. No estimate of a separate high-degree mixed class moment is required.
+
+Combining the lower bounds in (1) and (2), first taking the height lower limit for \emph{fixed} \(w,\theta,\psi\), then letting \((\theta,\psi)\to(1/2,1)\) from below, yields
+\[
+ \liminf_{T\to\infty}\mathcal E_T(1/m)
+ \ \ge\ \liminf_{T\to\infty}\mathcal E_T a_{c(\rho)}
+ \ \ge\ P+\sum_{r\ {\rm known}}s_r O_r-\sum_r b_r B_r
+ =P+A-E=:K_* .
+ \tag{3}
+\]
+The left sides are independent of \(\theta,\psi\). Only finitely many terms are involved, so entrywise continuity and the displayed norm bounds suffice. This does not require uniform height asymptotics up to the boundary. The source's original \code{Programme.Verified} charges a sum over classes. The sharper (2) therefore calls for this additional argument even when the prime weights are unchanged.
+
+
+
+\subh{Removal of the height majorant}
+
+The nonnegative loss \(1-1/m\) is essential. The sharp difference \(N-N_d\) counts \(m-1\) per distinct zero. Thus for each fixed \(w\)
+\[
+ 0\le N-N_d\le \kappa_w\mathcal D(T)\,\mathcal E_T(1-1/m).
+\]
+By (3) and mass convergence,
+\[
+ \limsup_{T\to\infty}\frac{N-N_d}{\mathcal D(T)}
+ \ \le\ \kappa_w(1-K_*).
+\]
+Liu supplies these weights with \(1\le\kappa_w\le1+\varepsilon\) for every \(\varepsilon>0\). Let \(\varepsilon\) decrease to zero \emph{after} the height limit. Since \(N/\mathcal D(T)\to1\), the sharp distinct proportion has lower limit at least \(K_*\). Pointwise counting gives \(N_s\ge2N_d-N\), proving the claimed sharp bound. The same transfer is expressed by Liu's \code{DistinctBound} and \code{eventually\_of\_bound}.
+
+For the cumulative interval, choose any smaller simple proportion. It holds for every sharp dyad whose lower endpoint is sufficiently large. Partition \((0,T]\) by successive halvings down to that threshold. The bottom remainder has bounded count independent of \(T\), hence vanishing relative mass. Taking the supremum over smaller proportions gives the same lower limit. No effective height threshold follows.
+
+
+
+\newpage
+\sect{7. The rational certificate}
+With the matrices and orientations of Sections 2--6 define
+\[
+ P=\tr((LY)^{\mathsf T}D^{-1}LY),\qquad A=\sum_{r\ {\rm known}}s_rO_r,\qquad E=\sum_r b_rB_r .
+\]
+All computations for the final comparison are rational. Given an exact squared or fourth-power bound $x$ and $p=2$ or $4$, the upper norm $n=(b+d)2^{-e}$ is checked with integers $b,d,e\ge0$ by $(b-1)^p<2^{ep}x\le b^p$, omitting the strict lower comparison when $b=0$. Hence $n^p\ge x$. The two upper norms of a split give $B_r$. The same rule covers a known pair.
+
+For the four simultaneous changes in \code{fullchoice.json}, the results are
+\[
+\begin{aligned}
+ P&=0.1508210463773546842668431269\ldots,\\
+ A&=0.7067505085450623520284172968\ldots,\\
+ E&=0.0000000368585903117620922487\ldots .
+\end{aligned}
+\]
+Writing $s=2(P+A-E)-1$, integer comparison gives
+\[
+ 7151430361276 < 10^{13}s < 7151430361277.
+\]
+The unrounded score begins $71.5143036127653449066\ldots\%$. This proves the stated numerical implication with the indicated premises. The margin above the quoted percentage is only $5.345\times10^{-12}$ percentage points to four significant digits. All displayed percentages in the following tables are rounded down.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Construction & Original charge (\%) & Shared charge (\%)\\
+\midrule
+24 detectors, original weights &71.51235016943&71.51235688052\\
+92 detectors, original weights &71.51238492118&71.51239163226\\
+92 detectors, up to three primes &71.51413151864&71.51413834181\\
+92 detectors, up to six, omit $H$ &71.51429404888&71.51430096466\\
+92 detectors, up to six, include $H$ &71.51429669665&71.51430361276\\
+\bottomrule
+\end{tabular}
+\end{center}
+The original calculation centres known pairs at $v_{2r}$ and charges $B_r\sum_c|v_{cr}-s_r|$. Unknown totals have centre zero under both rules. Comparing the entire contribution, including the change of centre, gives a strict gain on 16,291 of 16,471 known pairs and 14,724 of 14,750 other pairs for each table. The remaining 206 pairs have zero coefficients.
+
+\subh{Effect of the detector span}
+For the final prime weights the shared-charge calculation with successively larger prefixes gives
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Detectors&24&25&65&92\\
+\midrule
+Score (\%)&71.51426954953&71.51427215337&71.51429776958&71.51430361276\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a new detector with cross column $b$, diagonal $d$ and mixed row $r$, the increment in $P$ is $\|(r-b^{\mathsf T}D^{-1}L)Y\|^2/(d-b^{\mathsf T}D^{-1}b)$. This follows by completing the square. The calculation checks all 92 pivots.
+\newpage
+\sect{8. Reproduction and review}
+The electronic supplement to this manuscript contains the following parts. Internally, \code{BP} and \code{EI} denote $A$ and $E$. Index 1 selects the shared estimate. The signed integer scale $2^{52}S$ in the software is independent of height.
+
+\textbf{Inputs.} The original proof and data are in \code{engine} and \code{Combined/liuplus}. The latter directory gives the ordered detector list in \code{scores92.json}. The polynomial generator and exponent order are in \code{Combined/liureview/grow2test\_aug.json}. The 124 signed additions are the four rows of \code{optimise92/fullchoice.json}, read with denominator $10^{10}$. The exact fractions are in \code{optimise92/cell\_witness.json}. The SHA-256 digest of the coefficient file is
+\begin{center}\small\ttfamily c7feeb6538d540c99ad25f282829e64444cf3029e21dd8a850ba8ed965b8fcd2\end{center}
+\textbf{Two calculations of $P$.} The first route checks the inverse by multiplication. The second uses fraction-free elimination with all 77 right-hand sides appended. If $d_i$ is the $i$th successive leading minor of the integer matrix, $d_0=1$, the $i$th transformed right-hand row $R_i$ contributes $\|R_i\|^2/(d_i d_{i-1})$ before restoring the denominators. The two calculations compare $451\cdot642=289{,}542$ new ordered pure entries and $92\cdot642=59{,}064$ mixed entries. They share the source data.
+
+\textbf{Signed expansion.} A separate computation in \code{referee} accumulates cell vectors over the prefixes containing each cell, then expands all ordered products. It reproduces the 13 blocks and 93,045 signed coefficients on the 31,015 active pairs. It also recovers the 18,336 old upper-triangle raw pairings, 841 special entries and 536 nonconstant norm bounds. See \code{referee/Transfer.md} for the derivation. The Gram coefficient comparison is in \code{Combined/gramproof/Gram\_review.md} and the associated programs.
+
+\textbf{Shared estimate.} The theorem \code{Distinct67.verify\_shared} in \code{direct24} proves the shared error argument through the weighted estimate and limiting passage. It uses the interior detector inverse as in \cite{liu}. This inverse exists near the endpoint by continuity of the determinant. Its limit yields the same $P$ as the fixed matrix in Section 6. The proof of this general implication uses only the three standard Lean axioms. The numerical specialisations also use compiler-trusted decisions.
+
+\textbf{Prime weights.} Lean checks all $642^2$ pure and $92\cdot642$ mixed entries against finite formulas. It also verifies the physical windows, lengths and detector normalisations. All $92^2$ Gram entries, all 841 auxiliary entries and the moments of the original 191 raw products have been identified with the analytic definitions.
+
+\textbf{Outstanding implication.} The theorem \code{AddedSimplex.Branch.full} yields the non-strict threshold for both counts from RH and two explicit families of endpoint integral equalities. Of 206,403 triangular pure positions, 18,336 are inherited and 126,511 vanish by degree. The other 61,556 require the evaluation in Section 5. For mixed entries, the source formulas cover 191 original and 108 added words, leaving $92\cdot343=31{,}556$ integrals. The finite arithmetic checks do not by themselves identify these integrals. The exact predicates and axiom reports are in the supplement.
+
+\textbf{Choice of witness.} The search removed the low-degree component of $H$ by a basis change. It ended with a loss-of-precision warning. It served only to select rational coefficients, re-evaluated in the original basis. Optimality is unnecessary.
+\newpage
+\sect{Supplement. What do the longer products add?}
+This comparison concerns the finite objective of Section 7. The proposed lower bound uses the single witness in that section and is independent of the upper bounds below.
+
+Fix the 92 detectors, window kernels, local multipliers, normalisations, long-coordinate correction, factor splits and shared residual rule. Vary the four short factors over the basis in Section 3. Define $S_k$ as the supremum of $100[2(P+A-E)-1]$ with all columns having more than $k$ prime slots removed. The short polynomial $H$ is retained. There are 96 free real entries at $k=3$ and 124 at $k=6$. No coefficient magnitude restriction is imposed.
+\[
+ \begin{aligned}
+ 71.5141383420018&< S_3 <71.514138342008,\\
+ 71.5143036130272041345&< S_6 <71.514303613027204182 .
+ \end{aligned}
+\]
+These are computer-assisted bounds on certificate scores in per cent. In particular, within this family the three-prime restriction precludes the proposed score even after reoptimisation. The margin exceeds $0.00016527075$ percentage points. Conversely, the room for improvement above the Section 7 witness within the full family is less than $2.62\times10^{-10}$ percentage points. Changing the residual estimate or the multipliers changes the objective.
+
+\subh{How the upper certificates work}
+In rational coordinates $x$ about a chosen centre, the substitution $U(x)$ has degree at most two. Before charging the residual, the objective in distinct-proportion units is
+\[
+ B(x)=\langle R,U(x)G U(x)^{\mathsf T}\rangle+
+       \langle YY^{\mathsf T},U(x)M U(x)^{\mathsf T}\rangle .
+\]
+Here $G,M$ are the enlarged pure and detector projection matrices, and $R$ distributes the known midpoints symmetrically, halving off-diagonal coefficients. Thus $B$ is quartic. A direct test of the negative quartic on unrestricted product coordinates can fail because the coordinates satisfy polynomial identities. We use both
+\[
+ z^+_{ij,ab}=x_{ia}x_{jb}+[a\ne b]x_{ib}x_{ja},
+ \qquad z^-_{ij,ab}=x_{ia}x_{jb}-x_{ib}x_{ja}.
+\]
+Use weakly ordered indices for the first list and strictly ordered indices for the second. The joined vector $z$ satisfies $\|x\|^4/2\le\|z\|^2\le2\|x\|^4$. Redistributing the quartic by taking real and imaginary parts of products gives a positive Gram representation for its negative. Cubic coefficients may be redistributed among the choices of the singled-out variable. An integer comparison of the collected monomials bounds the resulting discrepancy.
+
+The resulting Schur complement controls the quadratic and cubic terms outside a small region. Inside it, quadratic lower bounds on the individual square roots give a lower bound on $E(x)$. Completing the square then bounds $B(x)-E(x)$. The source matrices are rounded down with explicit two-sided error allowances. Integer matrix products test the residuals of the proposed factors. The full inequalities, directed rounding, finite witnesses and reproduction commands are in \code{upper3/Global.md}, \code{sos3/release} and \code{sos3/global}. The optimisation calculations have separate verification status from the Lean statements in Section 8.
+\newpage
+\sect{Acknowledgements}
+The author thanks Bruce W. Thomson, who holds an honours degree in applied mathematics from the University of St Andrews, for his valuable support as an independent adviser to the Prime-Pair Research Programme.
+
+The author also thanks Jack A. Thomson, a PhD candidate and high school biology teacher, for his adversarial reviews.
+
+These acknowledgements concern the programme and earlier work. They imply no independent verification of the present bound.
+
+\subh{Use of AI}
+ChatGPT assisted with the mathematical development, optimisation, code and Lean proofs, computational checks and drafting of this manuscript. Claude and Gemini were used for adversarial checks of working drafts of the earlier Sharp Dyads paper. No separate review of the present manuscript by either system is claimed.
+
+\subh{Source attribution}
+The multiplicity tests, original coefficients, detector and moment framework, and source formalisation are due to the cited authors. This work changes the residual estimate, the detector span and the short prime weights. Source notices and modification details accompany the archived files. The proof revision, detector order and exact coefficient arrays are part of the specification of the calculation.
+\begingroup
+\renewcommand{\refname}{\color{ink}References}
+\begin{thebibliography}{9}\raggedright
+\bibitem{bhb} H. M. Bui and D. R. Heath-Brown, \emph{On simple zeros of the Riemann zeta-function}, arXiv:1302.5018 (2013).
+\bibitem{knaus} K. M. Knausg\aa rd, \emph{Simple zeros}, submission \code{knausgard-rh-marked9m-simple}, Riemann zeta function challenge, December 2026. Source revision \code{612a5e8}, repository \code{josusanmartin/riemann}.
+\bibitem{liu} Y. Liu, \emph{Simple zeros}, submission \code{yi-liu-r87c-k24-s33-f200-simple}, Riemann zeta function challenge, 16 December 2026. Repository \code{josusanmartin/riemann}, revision \code{ee13965ff7128de42f345431bfc3cdc59a624141}, file \code{proof/Solution.lean} in the submission directory.
+\bibitem{thomson} N. Thomson, \emph{Simple zeros of the Riemann zeta-function on a sharp dyadic interval under RH}, Prime-Pair Research Programme, preprint (2026). \code{https://pealie.github.io/sharp-dyads/}.
+\bibitem{xu} Y. Xu, \emph{Simple zeros of the Riemann zeta-function: a local multiplicity test and long mixed moments}, arXiv:2611.34546v3 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
