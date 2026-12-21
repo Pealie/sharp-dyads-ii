@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=16pt,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,lmodern,xcolor}
+\usepackage{fontspec}
+\newfontfamily\cjkname{Noto Serif CJK SC}
+\newcommand{\bei}{{\cjkname 贝奕}}
+\definecolor{ink}{HTML}{122F46}
+\definecolor{teal}{HTML}{00695F}
+\definecolor{slate}{HTML}{415A68}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+pdftitle={Distinct and simple zeros of the Riemann zeta-function from a shared residual estimate},pdfauthor={Neil Thomson}]{hyperref}
+\makeatletter
+\def\ps@note{\def\@oddhead{\color{slate}\sffamily\small SHARP DYADS II\enspace /\enspace COMPANION NOTE\hfill NEIL THOMSON}\def\@evenhead{\@oddhead}
+\def\@oddfoot{\sffamily\small\color{slate}Prime-Pair Research Programme\hfill 21 December 2026\hfill \thepage\, /\, 4}\def\@evenfoot{\@oddfoot}}
+\makeatother
+\pagestyle{note}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\color{ink}\large\bfseries #1\par}\vspace{1pt}\nopagebreak}
+\newcommand{\code}[1]{{\small\ttfamily #1}}
+\newcommand{\source}[2]{\href{#1}{#2}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cD}{\mathcal D}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.045}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{The two counts and the weighted loss}{intro}
+\begin{center}
+{\sffamily\bfseries\color{teal} PRIME-PAIR RESEARCH PROGRAMME}\par\vspace{5pt}
+{\color{ink}\fontsize{17.5}{21}\selectfont\bfseries Distinct and simple zeros of the Riemann\texorpdfstring{\\}{ } zeta-function from a shared residual estimate\par}
+\vspace{4pt}
+{\large Neil Thomson}\par
+\end{center}
+\begin{quotation}\small
+\textbf{Abstract.} Assuming the Riemann hypothesis, the 24-detector construction in \emph{Sharp Dyads II} gives a lower limiting proportion of $85.75617844026\%$ for distinct zeros on the critical line. The bound holds on sharp dyadic and cumulative intervals. We isolate the weighted estimate behind it, derive the simple-zero bound of $71.51235688052\%$ and give an exact arithmetic check of the effect of enlarging the detector family. Section~5 records the two first-place results verified on 21 December 2026.
+\end{quotation}
+\sect{1. The two counts}
+Let $I$ be an interval of ordinates. Write $N(I)$ for the number of nontrivial zeros of $\zeta$ in $I$, counted with multiplicity, $D(I)$ for the number of distinct such zeros on $\Re s=1/2$, and $S(I)$ for the number of simple zeros. We assume RH, so every nontrivial zero lies on this line. For $I=(a,b]$ we abbreviate $N(I)$ to $N(a,b)$, and likewise for $D$ and $S$. A zero of multiplicity two contributes $2$, $1$ and $0$ respectively.
+
+\textbf{Theorem.} \emph{For each of $I_T=(T,2T]$ and $I_T=(0,T]$,}
+\begin{align}
+\liminf_{T\to\infty}\frac{D(I_T)}{N(I_T)}&\geq
+\kappa=\frac{17151235688052}{20000000000000}, \label{eq:k}\\
+\liminf_{T\to\infty}\frac{S(I_T)}{N(I_T)}&\geq
+2\kappa-1=\frac{7151235688052}{10000000000000}. \label{eq:s}
+\end{align}
+Each assertion allows an arbitrarily small positive loss for all sufficiently large $T$. The argument supplies no effective starting height.
+
+The numerical relation between the bounds reflects the order of proof. We first estimate how many occurrences are lost when every location is counted once. This yields the distinct count directly. The simple count then follows from an identity valid on each interval.
+\sect{2. From a weighted loss to a sharp count}
+Put $\cD(T)=T\log T/(2\pi)$. The input from the certificate in Section 3 is the following assertion. For each $\eta>0$ there is a nonnegative weight $h$, with $h\geq1$ on $[1,2]$, such that for all sufficiently large $T$,
+\begin{equation}
+ \sum_{\rho\ \mathrm{distinct}} (m_\rho-1)\,h(\gamma/T)
+ \leq (1-\kappa+\eta)\cD(T). \label{eq:loss}
+\end{equation}
+Here $\rho=\tfrac12+i\gamma$ ranges over all distinct nontrivial zeros, including negative ordinates, and $m_\rho$ is the multiplicity. The weighted zero measure assigns mass $m_\rho h(\gamma/T)$ to the location $\rho$. Its integral against $1-1/m_\rho$ therefore counts the excess multiplicity with precisely the weight in \eqref{eq:loss}.
+
+On $(T,2T]$ the sum of $m_\rho-1$ is exactly $N-D$. The nonnegativity of each summand permits removal of the majorant in the required direction. For fixed $\eta$ and all sufficiently large $T$,
+\[
+ 0\leq 1-\frac{D(T,2T)}{N(T,2T)}
+ \leq (1-\kappa+\eta)\frac{\cD(T)}{N(T,2T)}.
+\]
+The Riemann--von Mangoldt formula gives $N(T,2T)\sim\cD(T)$. Taking the upper limit of the loss, then letting $\eta\downarrow0$, gives \eqref{eq:k} on dyads.
+\newpage
+
+{\color{teal}\bfseries Cumulative intervals and multiplicity.} Fix $0<\delta<\kappa$. Choose $T_0$ so that $D\geq(\kappa-\delta)N$ on every dyad with lower endpoint at least $T_0$. For $T\geq 2T_0$ choose $J$ so that $T_0\leq T/2^J<2T_0$. Summing on the disjoint intervals $(T/2^j,T/2^{j-1}]$ for $1\leq j\leq J$ gives
+\[
+ D(0,T)\geq (\kappa-\delta)\bigl(N(0,T)-N(0,2T_0)\bigr).
+\]
+The omitted count is bounded for fixed $\delta$. Divide by $N(0,T)$, take the lower limit and let $\delta\downarrow0$. This proves the cumulative assertion in \eqref{eq:k}.
+
+For either interval let $a_j$ count the distinct zeros of multiplicity $j$. Then
+\begin{equation}
+ S=2D-N+\sum_{j\geq3}(j-2)a_j . \label{eq:excess}
+\end{equation}
+Indeed $S=a_1$, $D=\sum_j a_j$ and $N=\sum_j j a_j$. Discarding the nonnegative sum proves \eqref{eq:s}. Equality in $S\geq 2D-N$ holds precisely when every zero in the interval is simple or double. A lower bound for $S/N$ alone cannot recover \eqref{eq:k} by reversing this step.
+
+\pdfbookmark[1]{The shared residual estimate}{residual}
+\sect{3. The shared residual estimate}
+We use the original R87C prime weights of Liu, building on Knausg\aa rd's detector construction [1--3]. The analytic input, moment identities and positive forms are those of \emph{Sharp Dyads II}, Sections 2--6. We recall the part of the calculation that determines the distinct proportion.
+
+Partition the zeros by $m=1$, $m=2$ and $m\geq3$. On the respective classes the constants $1,1/2,0$ minorise $1/m$. For a real test term $f_r$ in the residual expansion, write $v_{cr}$ for its coefficient on class $c$. When the signed total moment $O_r$ is known, put
+\[
+ s_r=\tfrac12\bigl(\max_c v_{cr}+\min_c v_{cr}\bigr),
+ \qquad b_r=\max_c|v_{cr}-s_r|.
+\]
+The endpoints of the range of the three coefficients are equidistant from $s_r$. For terms without a signed total set $s_r=0$ and use the same definition of $b_r$. At a zero exactly one class occurs. Consequently
+\[
+ \sum_c \mathbf{1}_c\,(v_{cr}-s_r)f_r\ \geq\ -b_r |f_r|.
+\]
+Thus a bound $B_r$ for the normalised absolute moment of $f_r$ incurs a single loss $b_r B_r$. The admissible factorisation bounds $|f_r|$ by $|U_r||V_r|$. Apply Cauchy--Schwarz to the full weighted sum, with the fourth-moment estimates of [1] where required. Take the height limit at fixed interior parameters before passing to the endpoints. The certificate rounds the resulting norm bounds upwards.
+
+For a known signed moment the midpoint maximises the available lower bound. Let $l$ and $u$ be the extreme coefficients. For a centre $s$ the contribution is bounded below by
+\[
+ s O_r-B_r\max\{u-s,s-l\}.
+\]
+Since $|O_r|\leq B_r$, its slope is nonnegative up to $(u+l)/2$ and nonpositive thereafter. This argument uses only the two moment bounds for this term.
+
+With $P_n$ the projection from $n$ detectors, the resulting certificate value is
+\begin{equation}
+ K_n=P_n+A-E,\qquad A=\sum_{r\ \mathrm{known}}s_r O_r,\qquad
+ E\geq\sum_r b_r B_r. \label{eq:K}
+\end{equation}
+The rational upper bound $E$ includes all entries in the certificate. The comparison in \code{mid\_final} gives $K_{24}\geq\kappa$. The shared estimate and passage to the weighted loss are proved by \code{verify\_shared} and \code{mid\_distinct} in [3]. Their specialisation \code{PrimePair24.bound} yields \eqref{eq:loss}, with RH as its explicit premise. This supplies the input used in Section 2. \hfill $\square$
+\newpage
+\pdfbookmark[1]{Recomputing the projection}{projection}
+\sect{4. Recomputing the projection}
+Keep the 181 coordinates and the 77 columns of the first factor fixed. Write $G_n$ for the detector Gram matrix and $L_n$ for the matrix of mixed moments after the change of coordinates. For the fixed factor $Y$, put $H_n=L_nY$. Then
+\[
+ P_n=\tr(H_n^{\mathsf T}G_n^{-1}H_n).
+\]
+The accompanying calculation uses fraction-free elimination on the integer matrices obtained by clearing denominators. Let $d_i$ be the leading minors of the integer Gram matrix, with $d_0=1$. Let $R_i$ be the row of the augmented columns at pivot $i$ after the first $i-1$ elimination steps. Its contribution to the unscaled trace is
+\[
+ \frac{\|R_i\|_2^2}{d_{i-1}d_i}.
+\]
+This follows by eliminating the first variable in the quadratic form at each step. The pivot is $d_i/d_{i-1}$ and the transformed right-hand side is $R_i/d_{i-1}$. All 92 leading minors are positive. The same elimination therefore checks all four prefixes.
+
+The common terms in \eqref{eq:K} and the first projection are
+\[
+ \begin{aligned}
+ A&=0.70675496561941972369\ldots,\\
+ E&=0.00000003580545993337\ldots,\\
+ P_{24}&=0.15080685458865047811\ldots.
+ \end{aligned}
+\]
+Comparing integers before rounding gives
+\[
+ 17151235688052 < 2\cdot10^{13}K_{24} < 17151235688053 .
+\]
+The table rounds each percentage down to eleven decimal places. It uses the original weights throughout. The revised prime weights in Section 8 of [1] play no part here.
+\begin{center}
+\setlength{\tabcolsep}{10pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}rrr@{}}\toprule
+Detectors & Distinct $100K_n$ & Simple $100(2K_n-1)$\\\midrule
+24 & 85.75617844026\% & 71.51235688052\%\\
+25 & 85.75617985602\% & 71.51235971204\%\\
+65 & 85.75619289423\% & 71.51238578847\%\\
+92 & 85.75619581613\% & 71.51239163226\%\\\bottomrule
+\end{tabular}
+\end{center}
+
+{\color{teal}\bfseries Scope of the calculation.} The board verified both bounds in the 24-detector row. The other rows give arithmetic comparisons. The 92-detector simple-zero check timed out on 21 December. The distinct-zero candidate for that row was held back.
+
+The archived \code{arithmetic/exact.py} checks the projections and rounding from integer data. It uses the supplied signed and residual totals. Section~5 identifies the formal proofs.
+\sect{Sources and acknowledgements}
+{\small
+[1] N. Thomson, \source{https://github.com/Pealie/sharp-dyads-ii}{\emph{Prime-product weights and simple zeros of the Riemann zeta-function on sharp dyadic intervals}}, Sharp Dyads II, preprint, 20 December 2026.
+
+[2] Y. Liu, \source{https://github.com/josusanmartin/riemann/tree/ee13965ff7128de42f345431bfc3cdc59a624141/submissions/yi-liu-r87c-k24-s33-f200-simple}{R87C, 24 detectors}, 16 December 2026, building on K. M. Knausg\aa rd, \source{https://www.riemannzeta.fun/submissions/knausgard-rh-marked9m-simple}{marked detectors}, December 2026.
+
+[3] N. Thomson, \source{https://github.com/josusanmartin/riemann/blob/61a2941de2131abe414107c98bf5b02b2fda7990/submissions/sharp-dyads-ii-d24-simple/proof/Solution.lean}{simple-zero proof} and \source{https://github.com/josusanmartin/riemann/blob/2f0d44dfa86b524c1c7b30878b376ffe21f9c0a2/submissions/sharp-dyads-ii-d24-distinct-v2/proof/Solution.lean}{distinct-zero proof}, 21 December 2026. See \source{https://www.riemannzeta.fun/challenge}{rules} and \source{https://www.riemannzeta.fun/methodology}{verification}.
+
+\textbf{Use of AI.} OpenAI ChatGPT and Codex assisted with the mathematics, Lean proofs, numerical checks and drafting of this note.\par}
+\newpage
+\pdfbookmark[1]{Verification history and records}{history}
+\sect{5. Verification history}
+On 21 December 2026, \href{https://www.riemannzeta.fun/challenges}{riemannzeta.fun} credited \textbf{N Thomson} (GitHub account \textbf{Pealie}) with first place for both simple zeros and distinct zeros on the critical line. The \href{https://github.com/josusanmartin/riemann/blob/f4bdfdcb6bd2fb28f9eb5614c77e404e0bc086b2/data/records.json}{record ledger} at the second verification preserves the two standings together.
+
+\vspace{3pt}
+{\color{teal}\bfseries Records and immediate predecessors}\par
+The table gives the verifier's \code{verifiedAt} timestamps in UTC (GMT). Each name links to the board entry. Each time links to its verification attestation.
+\par\medskip
+{\small
+\renewcommand{\arraystretch}{1.48}\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr@{}}
+\toprule
+\textbf{Author}&\textbf{Date (2026)}&\textbf{Time (GMT)}&\textbf{Lower bound}\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Simple zeros}}\\
+\href{https://www.riemannzeta.fun/submissions/yi-liu-r87c-k24-s33-f200-simple}{Yi Liu} & 16 Dec & \href{https://github.com/josusanmartin/riemann/blob/ee13965ff7128de42f345431bfc3cdc59a624141/submissions/yi-liu-r87c-k24-s33-f200-simple/verification/attestation.json}{05:11:12.193} & $71.512350169436439\ldots\%$ \\
+\href{https://www.riemannzeta.fun/submissions/sharp-dyads-ii-d24-simple}{\textbf{N Thomson}} & 21 Dec & \href{https://github.com/josusanmartin/riemann/blob/61a2941de2131abe414107c98bf5b02b2fda7990/submissions/sharp-dyads-ii-d24-simple/verification/attestation.json}{01:23:23.661} & \textbf{71.51235688052\%} \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textit{Distinct zeros on the critical line}}\\
+\href{https://www.riemannzeta.fun/submissions/beiyi-k24-terminal-t067}{\bei{}} & 21 Dec & \href{https://github.com/josusanmartin/riemann/blob/c081db9218574989660c739350a8ab75c82540e3/submissions/beiyi-k24-terminal-t067/verification/attestation.json}{18:28:28.356} & $85.756176982532986\ldots\%$ \\
+\href{https://www.riemannzeta.fun/submissions/sharp-dyads-ii-d24-distinct-v2}{\textbf{N Thomson}} & 21 Dec & \href{https://github.com/josusanmartin/riemann/blob/2f0d44dfa86b524c1c7b30878b376ffe21f9c0a2/submissions/sharp-dyads-ii-d24-distinct-v2/verification/attestation.json}{21:25:44.584} & \textbf{85.75617844026\%} \\
+\bottomrule
+\end{tabular*}\par}
+{\small An ellipsis marks a truncated percentage. Both Thomson percentages are exact.\par}
+\medskip
+{\color{teal}\bfseries The change of record during verification.}
+When the corrected distinct-zero proof entered the queue at 16:14 GMT on 21 December, \href{https://www.riemannzeta.fun/submissions/distinct-shared-gram-k24-r146-v2}{Sofia de la Cerda} held the record at $85.7561769825\%$, verified on 20 December at \href{https://github.com/josusanmartin/riemann/blob/894a360737011dfd2da0af62607e9d673dc302b7/submissions/distinct-shared-gram-k24-r146-v2/verification/attestation.json}{10:02:01.409 GMT}. A tighter rational comparison by \bei{} raised it at 18:28 GMT. The final attestation names \bei{} as the immediate predecessor.
+
+Subtracting the respective predecessor fractions before rounding gives the following increases in the certified lower bounds, in percentage points.
+\[
+\begin{aligned}
+ \Delta_{\mathrm{simple}} &\approx 0.000006711083561,\\
+ \Delta_{\mathrm{distinct}} &\approx 0.000001457727014.
+\end{aligned}
+\]
+\medskip
+{\color{teal}\bfseries One certificate, two verifications.}
+The simple-zero proof includes \code{PrimePair24.bound}, which establishes the distinct-zero estimate. The simple-zero result follows from \eqref{eq:excess}. The later submission applies the distinct-zero estimate directly. The two gains use different predecessors, so the gain for simple zeros need not be twice that for distinct zeros.
+
+\medskip
+{\color{teal}\bfseries Verification and publication.}
+The \href{https://github.com/josusanmartin/riemann/blob/3e2a94f2f7638d684cd7a05160950c35f59460b2/runtime/submission-queue.json}{submission queue} logged completion at 01:23:23.920 GMT for simple zeros and 21:25:44.792 GMT for distinct zeros. These times follow the respective kernel verifications by 259 and 208 milliseconds.
+
+Lean and nanoda checked both interval statements for each submission with the site's pinned compact proof of RH. The theorem in this note states RH explicitly. The archived ledger records no independent expert review for either entry.
+
+{\small\color{slate}\textbf{Evidence.} The companion archive contains the five attestations, source files, manifests and verifier logs. Its record ledger, exact fractions and checksums allow an offline check of the chronology and comparisons.\par}
+\end{document}

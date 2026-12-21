@@ -2,7 +2,26 @@
 
 **The target is 71.51430361276% under RH.** The rational certificate clears this threshold. The distinction that remains is between evaluation of finite formulas and proof that those formulas give the correct integrals of the analytic kernels. The paper sets out the derivation of these formulas in Section 5. The reader can assess that argument independently of the status of its Lean translation.
 
-## Unchanged prime weights
+## Ranked verification of the 24-detector construction
+
+On 21 December 2026, riemannzeta.fun verified two submissions by **N Thomson** (Pealie). The [ledger at the second verification](https://github.com/josusanmartin/riemann/blob/f4bdfdcb6bd2fb28f9eb5614c77e404e0bc086b2/data/records.json) places both first. Times below are the attestation timestamps in GMT, December 2026. Each name links to a submission and each timestamp to its archived verification receipt.
+
+| Track | Previous holder | Verified | New record | Verified | Increase in percentage points |
+| --- | --- | --- | --- | --- | ---: |
+| Simple | [Yi Liu](https://www.riemannzeta.fun/submissions/yi-liu-r87c-k24-s33-f200-simple) | [16 Dec 05:11:12.193](https://github.com/josusanmartin/riemann/blob/ee13965ff7128de42f345431bfc3cdc59a624141/submissions/yi-liu-r87c-k24-s33-f200-simple/verification/attestation.json) | [71.51235688052%](https://www.riemannzeta.fun/submissions/sharp-dyads-ii-d24-simple) | [21 Dec 01:23:23.661](https://github.com/josusanmartin/riemann/blob/61a2941de2131abe414107c98bf5b02b2fda7990/submissions/sharp-dyads-ii-d24-simple/verification/attestation.json) | 0.000006711083561 |
+| Distinct on the line | [贝奕](https://www.riemannzeta.fun/submissions/beiyi-k24-terminal-t067) | [21 Dec 18:28:28.356](https://github.com/josusanmartin/riemann/blob/c081db9218574989660c739350a8ab75c82540e3/submissions/beiyi-k24-terminal-t067/verification/attestation.json) | [85.75617844026%](https://www.riemannzeta.fun/submissions/sharp-dyads-ii-d24-distinct-v2) | [21 Dec 21:25:44.584](https://github.com/josusanmartin/riemann/blob/2f0d44dfa86b524c1c7b30878b376ffe21f9c0a2/submissions/sharp-dyads-ii-d24-distinct-v2/verification/attestation.json) | 0.000001457727014 |
+
+The increases use the exact rational bounds, rounded after subtraction. [Sofia de la Cerda](https://www.riemannzeta.fun/submissions/distinct-shared-gram-k24-r146-v2) held the distinct-zero record at the time of submission. The verifier had confirmed her result at [20 Dec 10:02:01.409](https://github.com/josusanmartin/riemann/blob/894a360737011dfd2da0af62607e9d673dc302b7/submissions/distinct-shared-gram-k24-r146-v2/verification/attestation.json). The intermediate improvement by 贝奕 changed the comparison before the corrected proof completed.
+
+The two submissions share the same 24-detector estimate, `PrimePair24.bound`. If $N$ counts zeros with multiplicity, $D$ counts distinct locations on the line and $S$ counts simple zeros, then $S \geq 2D - N$. The earlier simple-zero proof already contains the distinct-zero estimate. Both proofs cover $(T,2T]$ and $(0,T]$ with an arbitrarily small positive loss for sufficiently large $T$.
+
+The [site verifier](https://www.riemannzeta.fun/methodology) used Lean and nanoda with its pinned compact proof of RH. The companion note states RH as a premise. Specialist review remains open. The 92-detector simple-zero submission reached the verifier’s time limit and the 92-detector distinct candidate was held back. The two ranked results leave the revised-weight hypotheses below unchanged.
+
+[Companion paper](companion/Sharp_Dyads_II_Distinct.pdf) · [Public evidence package](https://github.com/Pealie/sharp-dyads-ii/releases/download/companion-v1.0/Sharp_Dyads_II_D24_Evidence.zip) · [Release checksums](https://github.com/Pealie/sharp-dyads-ii/releases/download/companion-v1.0/SHA256SUMS)
+
+Extract the evidence ZIP into an empty directory. Run `python3 evidence_check.py` to check the recorded source identities, timestamps, scores and predecessor links. Run `python3 arithmetic/exact.py` to recompute the four projections. Both scripts work offline with Python 3.11 or later. A fresh formal replay requires the verifier toolchain.
+
+## Unchanged prime weights in the 20 December preprint
 
 The replay of the original construction used a single worker on a 9.7 GiB machine without swap. A proof of equality to a linear traversal allowed the two large arithmetic decisions to complete on this machine. No higher-memory worker was available. The engine checked 21 analytic modules, counting 144,402 lines in the staged sources, through the original dyadic and cumulative simple bounds. The pinned Lean version is 4.35.0. The public interface uses a site RH declaration. The new results below take RH **as an explicit argument**, with neither that global declaration nor any unproved moment premise in their axiom reports.
 
@@ -13,7 +32,7 @@ The replay of the original construction used a single worker on a 9.7 GiB machin
 | 65 | 71.51238578847% | Distinct67.MidProject.simple65 |
 | 92 | 71.51239163226% | Distinct67.MidProject.simple92 |
 
-These proofs retain the original prime weights. The first changes the shared charge alone. The other three also change the detector space. The 24-detector statement uses the original projection. The remaining statements use the proved mixed entries on all original words, the coordinate transformation and the enlarged marked Gram matrices. The actual declarations are in direct24/MidResult.lean and direct24/MidProjectedCounts.lean. See Axioms.md for native decision dependencies. A separate external verifier was not run.
+These proofs retain the original prime weights. The first changes the shared charge alone. The other three also change the detector space. The 24-detector statement uses the original projection. The remaining statements use the proved mixed entries on all original words, the coordinate transformation and the enlarged marked Gram matrices. The actual declarations are in direct24/MidResult.lean and direct24/MidProjectedCounts.lean. See Axioms.md for native decision dependencies. The 20 December package records local Lean checks. The later external checks apply to the two dedicated 24-detector submissions described above.
 
 ## The revised prime weights
 
