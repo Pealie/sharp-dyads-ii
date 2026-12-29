@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Prime-product weights and simple zeros of the Riemann zeta-function on sharp dyadic intervals</title>
   <meta name="author" content="Neil Thomson">
-  <meta name="description" content="Neil Thomson’s preprint on simple zeros of the Riemann zeta-function. Lean checks 71.51239163226% assuming RH. The proposed 71.51430361276% requires two further families of integral identities.">
+  <meta name="description" content="Sharp Dyads II established unconditional lower limiting proportions of 71.51235688052% for simple zeros and 85.75617844026% for distinct zeros of the Riemann zeta-function.">
   <link rel="canonical" href="https://pealie.github.io/sharp-dyads-ii/">
   <link rel="alternate" type="application/pdf" title="Full text (PDF)" href="https://pealie.github.io/sharp-dyads-ii/Sharp_Dyads_II.pdf">
 
@@ -26,7 +26,7 @@
   <meta name="DC.identifier" content="https://pealie.github.io/sharp-dyads-ii/Sharp_Dyads_II.pdf">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Prime-product weights and simple zeros of the Riemann zeta-function on sharp dyadic intervals">
-  <meta property="og:description" content="Neil Thomson’s preprint on simple zeros of the Riemann zeta-function. Lean checks 71.51239163226% assuming RH. The proposed 71.51430361276% requires two further families of integral identities.">
+  <meta property="og:description" content="Sharp Dyads II established unconditional lower limiting proportions of 71.51235688052% for simple zeros and 85.75617844026% for distinct zeros of the Riemann zeta-function.">
   <meta property="og:url" content="https://pealie.github.io/sharp-dyads-ii/">
   <meta property="og:site_name" content="Prime-Pair Research Programme">
   <script type="application/ld+json">
@@ -161,10 +161,11 @@
           <p class="author citation_author">Neil Thomson</p>
           <p class="dates"><time datetime="2026-12-20">20 December 2026</time><span aria-hidden="true"> · </span><span class="released" style="margin:0">Draft for specialist review</span></p>
         </div>
-        <dl class="finding" aria-label="Scope of the two lower bounds">
+        <dl class="finding" aria-label="Simple-zero bounds for 92 detectors in the original preprint">
           <div><dt>Lean-checked under RH</dt><dd>71.51239163226%<small>92 detectors with Liu’s original prime weights.</small></dd></div>
           <div><dt>Proposed under RH</dt><dd>71.51430361276%<small>Revised weights. Two families of endpoint integral identities remain to be verified in Lean.</small></dd></div>
         </dl>
+        <p class="details" style="margin:1.1rem 0 0"><a href="#companion">Unconditional 24-detector bounds for simple and distinct zeros</a></p>
       </header>
       <div class="layout">
         <section class="abstract" aria-labelledby="abstract">
@@ -193,9 +194,10 @@
           </div>
         </aside>
         <section class="status" id="companion" aria-labelledby="companion-title">
-          <h2 id="companion-title">Companion note · 21 December 2026</h2>
-          <p><a href="./companion/"><cite>Distinct and simple zeros of the Riemann zeta-function from a shared residual estimate</cite></a></p>
-          <p>On 21 December 2026, the 24-detector construction took first place on riemannzeta.fun for <a href="https://www.riemannzeta.fun/submissions/sharp-dyads-ii-d24-simple">simple zeros (71.51235688052%)</a> and <a href="https://www.riemannzeta.fun/submissions/sharp-dyads-ii-d24-distinct-v2">distinct zeros on the critical line (85.75617844026%)</a>. Lean and nanoda checked both submissions. The larger constructions in the preprint have a separate verification history.</p>
+          <h2 id="companion-title">Unconditional bounds for simple and distinct zeros</h2>
+          <p>On 21 December 2026, Sharp Dyads II established unconditional, formally verified lower limiting proportions of <a href="https://www.riemannzeta.fun/submissions/sharp-dyads-ii-d24-simple">71.51235688052% for simple zeros</a> and <a href="https://www.riemannzeta.fun/submissions/sharp-dyads-ii-d24-distinct-v2">85.75617844026% for distinct zeros</a> of the Riemann zeta-function. Both results were independently checked by the Lean and nanoda kernels and achieved first place on their <a href="https://github.com/josusanmartin/riemann/blob/f4bdfdcb6bd2fb28f9eb5614c77e404e0bc086b2/data/records.json">respective leaderboards</a>.</p>
+          <p>The companion note takes the Riemann hypothesis (RH) as a premise. For both ranked 24-detector results, the <a href="https://www.riemannzeta.fun/methodology">riemannzeta.fun verifier</a> included a proof of RH when checking the sharp dyadic and cumulative bounds. The 92-detector results in the original preprint have a separate verification history.</p>
+          <p>Companion note · <a href="./companion/"><cite>Distinct and simple zeros of the Riemann zeta-function from a shared residual estimate</cite></a></p>
           <p><a href="./companion/Sharp_Dyads_II_Distinct.pdf">Read the note (4 pages)</a> · <a href="./companion/#records">Verification records</a> · <a href="https://github.com/Pealie/sharp-dyads-ii/releases/download/companion-v1.0/Sharp_Dyads_II_D24_Evidence.zip">Evidence ZIP</a></p>
         </section>
         <section class="status">

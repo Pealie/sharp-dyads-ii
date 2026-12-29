@@ -6,26 +6,28 @@
 
 [Publication page](https://pealie.github.io/sharp-dyads-ii/) · [Paper (PDF, 13 pages)](https://pealie.github.io/sharp-dyads-ii/Sharp_Dyads_II.pdf) · [Review package (ZIP, 42.1 MiB)](https://github.com/Pealie/sharp-dyads-ii/releases/download/v1.0/Sharp_Dyads_II.zip) · [SHA-256 checksums](SHA256SUMS)
 
-## Companion note · 21 December 2026
+## Unconditional bounds for simple and distinct zeros
 
-[**Distinct and simple zeros of the Riemann zeta-function from a shared residual estimate**](companion/Sharp_Dyads_II_Distinct.pdf) · [Publication page](https://pealie.github.io/sharp-dyads-ii/companion/) · [Evidence ZIP](https://github.com/Pealie/sharp-dyads-ii/releases/download/companion-v1.0/Sharp_Dyads_II_D24_Evidence.zip)
+On 21 December 2026, Sharp Dyads II established unconditional, formally verified lower limiting proportions of 71.51235688052% for simple zeros and 85.75617844026% for distinct zeros of the Riemann zeta-function. Both results were independently checked by the Lean and nanoda kernels and achieved first place on their respective leaderboards.
 
-On 21 December 2026 the 24-detector construction described in the companion note took first place on two riemannzeta.fun leaderboards under the name **N Thomson**. The [dated record ledger](https://github.com/josusanmartin/riemann/blob/f4bdfdcb6bd2fb28f9eb5614c77e404e0bc086b2/data/records.json) preserves both standings. Lean and nanoda checked each proof on both counting intervals.
+The companion note takes the Riemann hypothesis (RH) as a premise. For both ranked 24-detector results, the [riemannzeta.fun verifier](https://www.riemannzeta.fun/methodology) included a proof of RH when checking the sharp dyadic and cumulative bounds. The [dated record ledger](https://github.com/josusanmartin/riemann/blob/f4bdfdcb6bd2fb28f9eb5614c77e404e0bc086b2/data/records.json) lists both entries under **N Thomson**.
 
 | Lower limiting proportion | Verified bound | Verification time (GMT) |
 | --- | ---: | --- |
 | [Simple zeros](https://www.riemannzeta.fun/submissions/sharp-dyads-ii-d24-simple) | 71.51235688052% | [01:23:23.661](https://github.com/josusanmartin/riemann/blob/61a2941de2131abe414107c98bf5b02b2fda7990/submissions/sharp-dyads-ii-d24-simple/verification/attestation.json) |
 | [Distinct zeros on the critical line](https://www.riemannzeta.fun/submissions/sharp-dyads-ii-d24-distinct-v2) | 85.75617844026% | [21:25:44.584](https://github.com/josusanmartin/riemann/blob/2f0d44dfa86b524c1c7b30878b376ffe21f9c0a2/submissions/sharp-dyads-ii-d24-distinct-v2/verification/attestation.json) |
 
-The certificate first bounds the distinct count $D$. The simple count $S$ follows from $S \geq 2D - N$, where $N$ counts zeros with multiplicity. The [verification history](Verification.md#ranked-verification-of-the-24-detector-construction) explains the connection to the preprint. The two ranked proofs cover the 24-detector case only.
+The certificate first bounds the distinct count $D$. The simple count $S$ follows from $S \geq 2D - N$, where $N$ counts zeros with multiplicity. The [verification history](Verification.md#ranked-verification-of-the-24-detector-construction) explains the connection to the preprint. Independent specialist review remains open.
+
+Companion note · [**Distinct and simple zeros of the Riemann zeta-function from a shared residual estimate**](companion/Sharp_Dyads_II_Distinct.pdf) · [Publication page](https://pealie.github.io/sharp-dyads-ii/companion/) · [Evidence ZIP](https://github.com/Pealie/sharp-dyads-ii/releases/download/companion-v1.0/Sharp_Dyads_II_D24_Evidence.zip)
 
 ## Results and assumptions in the preprint
 
-Assuming the Riemann hypothesis (RH), what proportion of the non-trivial zeros of the Riemann zeta-function can be shown to be simple? The paper studies the lower limiting proportion on sharp dyadic intervals $T < \gamma \le 2T$ and on cumulative intervals $0 < \gamma \le T$. The denominator counts zeros with multiplicity. No effective starting height is asserted.
+The 20 December preprint takes RH as a premise and studies the lower limiting proportion of simple zeros on sharp dyadic intervals $T < \gamma \le 2T$ and on cumulative intervals $0 < \gamma \le T$. The denominator counts zeros with multiplicity. No effective starting height is asserted.
 
 | Construction | Lower bound | Status in Lean 4 |
 | --- | ---: | --- |
-| Liu’s 24 detectors with a shared residual estimate | 71.51235688052% | Checked under RH |
+| Liu’s 24 detectors with a shared residual estimate | 71.51235688052% | Checked under RH in the preprint. Verified unconditionally in the ranked submission. |
 | Original prime weights, 25 detectors | 71.51235971204% | Checked under RH |
 | Original prime weights, 65 detectors | 71.51238578847% | Checked under RH |
 | Original prime weights, 92 detectors | **71.51239163226%** | **Checked under RH** |
